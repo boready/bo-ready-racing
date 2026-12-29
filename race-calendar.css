@@ -1,16 +1,80 @@
-/* Static calendar: no API or JavaScript needed on GitHub Pages. */
-.rr-calendar-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 22px;color:#b7c3d2;font-size:13px}
-.rr-calendar-top a{color:var(--green,#bdff49);font-weight:800;text-decoration:underline;text-underline-offset:4px}
-.rr-calendar-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
-.rr-calendar-month{margin:0;background:#151c27;border:1px solid #354155;min-width:0}
-.rr-calendar-month h3{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;margin:0;border-bottom:1px solid #354155;font:800 26px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.035em;text-transform:uppercase;color:var(--green,#bdff49)}
-.rr-calendar-month h3 span{font:700 12px Inter,sans-serif;letter-spacing:.12em;color:#aab6c5}
-.rr-calendar-month ul{list-style:none;padding:0;margin:0}
-.rr-calendar-race{display:grid;grid-template-columns:55px minmax(0,1fr);gap:14px;padding:12px 19px;align-items:center;border-bottom:1px solid #2c3645}
-.rr-calendar-race:last-child{border-bottom:0}
-.rr-calendar-date{color:#c7d1df;display:flex;flex-direction:column;align-items:center;border-right:1px solid #354155;padding-right:10px;line-height:1.15;font:800 12px Inter,sans-serif}
-.rr-calendar-date strong{font:800 34px/1.0 'Barlow Condensed',sans-serif;color:var(--green,#bdff49)}
-.rr-calendar-date span{margin-top:2px;font-size:10px;letter-spacing:.08em}
-.rr-calendar-info{min-width:0}.rr-calendar-info a{display:inline-block;color:#f0f4f9;font:750 15px/1.35 Inter,sans-serif;text-decoration:none;overflow-wrap:anywhere}.rr-calendar-info a:hover{text-decoration:underline;color:var(--green,#bdff49)}.rr-calendar-info a span{color:var(--green,#bdff49);font-size:12px}.rr-calendar-info small{display:block;color:#aebaca;font:500 12px/1.5 Inter,sans-serif;margin-top:4px;overflow-wrap:anywhere}
-.rr-calendar-shootout{margin-top:22px;background:linear-gradient(120deg,#1d2230,#121722);border:1px solid #535064;border-left:4px solid var(--pink,#ff449c);padding:24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.rr-calendar-shootout h3{font:900 clamp(32px,4vw,50px)/1.05 'Barlow Condensed',sans-serif;margin:7px 0 10px;color:#f4f6fa}.rr-calendar-shootout p:last-child{font:500 14px/1.5 Inter,sans-serif;color:#bac5d1;margin:0}.rr-calendar-shootout .button{flex:none}
-@media(max-width:740px){.rr-calendar-grid{grid-template-columns:1fr}.rr-calendar-race{padding-inline:14px}.rr-calendar-month h3{padding-inline:16px}.rr-calendar-shootout{padding:18px}}
+/* 2027 race calendar — scoped to this section. Responsive, static GitHub Pages. */
+#race-hub {
+  --rr-calendar-lime:#baff42;
+  --rr-calendar-pink:#ff4f9e;
+  --rr-calendar-ink:#f4f6fa;
+  --rr-calendar-muted:#bcc5d3;
+  --rr-calendar-edge:#333c4c;
+  padding:clamp(60px,6vw,100px) clamp(18px,4vw,64px);
+  background:radial-gradient(ellipse at 50% 0%,#1a2537 0%,transparent 55%),#0d111a;
+  color:var(--rr-calendar-ink);
+}
+#race-hub .rr-schedule-shell {width:100%;max-width:1400px;margin-inline:auto;}
+#race-hub .rr-schedule-heading {text-align:center;max-width:900px;margin:0 auto 38px;position:static;background:none;padding:0;display:block;}
+#race-hub .rr-schedule-kicker {margin:0 0 14px;color:var(--rr-calendar-lime);font:800 12px/1.5 Inter,sans-serif;letter-spacing:.16em;}
+#race-hub .rr-schedule-heading h2 {margin:0;line-height:.95;letter-spacing:-.005em;font:900 clamp(46px,6.1vw,90px)/.95 'Barlow Condensed',Arial,sans-serif;color:var(--rr-calendar-ink);}
+#race-hub .rr-schedule-heading h2 span {color:var(--rr-calendar-lime);}
+#race-hub .rr-schedule-intro {max-width:700px;margin:18px auto 0;font:500 15px/1.7 Inter,sans-serif;color:var(--rr-calendar-muted);}
+#race-hub .rr-season-summary {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:27px auto 0;max-width:720px;border:1px solid var(--rr-calendar-edge);background:#141b26;border-radius:4px;}
+#race-hub .rr-season-summary>span {min-width:0;display:flex;align-items:center;justify-content:center;gap:9px;padding:17px 12px;color:var(--rr-calendar-muted);font:600 12px/1.35 Inter,sans-serif;text-align:left;}
+#race-hub .rr-season-summary>span+span {border-left:1px solid var(--rr-calendar-edge);}
+#race-hub .rr-season-summary strong {color:var(--rr-calendar-lime);font:850 32px/.95 'Barlow Condensed',Arial,sans-serif;font-variant-numeric:tabular-nums;}
+#race-hub .rr-schedule-toolbar {display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 19px;flex-wrap:wrap;font:600 12px/1.4 Inter,sans-serif;}
+#race-hub .rr-series-key {display:flex;gap:22px;flex-wrap:wrap;color:var(--rr-calendar-muted);}
+#race-hub .rr-series-key span {display:inline-flex;align-items:center;gap:8px;}
+#race-hub .rr-series-key span:before {content:"";height:8px;width:8px;flex:none;border-radius:1px;background:var(--rr-calendar-lime);}
+#race-hub .rr-series-key .rr-key-national:before {background:var(--rr-calendar-pink);}
+#race-hub .rr-schedule-toolbar>a,#race-hub .rr-schedule-footer>a {color:var(--rr-calendar-lime);font-weight:800;text-decoration:none;}
+#race-hub .rr-schedule-toolbar>a:hover,#race-hub .rr-schedule-footer>a:hover {text-decoration:underline;text-underline-offset:4px;}
+#race-hub .rr-event-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:stretch;grid-auto-rows:1fr;}
+#race-hub .rr-event-card {min-width:0;min-height:242px;display:flex;flex-direction:column;padding:19px 19px 17px;border:1px solid var(--rr-calendar-edge);border-top:3px solid var(--rr-event-accent);border-radius:4px;background:linear-gradient(145deg,#1b2431,#141b25 72%);--rr-event-accent:var(--rr-calendar-lime);transition:border-color .16s ease;}
+#race-hub .rr-event-card.is-national {--rr-event-accent:var(--rr-calendar-pink);}
+#race-hub .rr-event-card:hover {border-color:var(--rr-event-accent);}
+#race-hub .rr-event-top {display:flex;align-items:flex-start;justify-content:space-between;gap:9px;}
+#race-hub .rr-event-date {min-width:0;display:flex;align-items:flex-start;flex-direction:column;color:var(--rr-event-accent);}
+#race-hub .rr-event-date>span {font:800 11px/1.1 Inter,sans-serif;letter-spacing:.14em;}
+#race-hub .rr-event-date strong {font:900 clamp(38px,3.2vw,52px)/.9 'Barlow Condensed',Arial,sans-serif;margin:5px 0 4px;letter-spacing:-.025em;white-space:nowrap;font-variant-numeric:tabular-nums;}
+#race-hub .rr-event-date small {color:var(--rr-calendar-muted);font:700 10px/1.2 Inter,sans-serif;letter-spacing:.075em;}
+#race-hub .rr-series-label {color:var(--rr-event-accent);border:1px solid var(--rr-calendar-edge);border-radius:3px;font:750 9px/1.25 Inter,sans-serif;letter-spacing:.045em;text-align:center;padding:6px 7px;white-space:nowrap;text-transform:uppercase;}
+#race-hub .rr-event-copy {margin:17px 0 18px;flex:1;min-width:0;}
+#race-hub .rr-event-copy h3 {font:800 24px/1.1 'Barlow Condensed',Arial,sans-serif;letter-spacing:.012em;text-transform:none;color:var(--rr-calendar-ink);margin:0 0 8px;overflow-wrap:normal;}
+#race-hub .rr-event-copy p {color:var(--rr-calendar-muted);font:500 12px/1.5 Inter,sans-serif;margin:0;}
+#race-hub .rr-event-links {display:flex;gap:6px;flex-wrap:wrap;padding-top:13px;border-top:1px solid var(--rr-calendar-edge);align-items:stretch;}
+#race-hub .rr-event-link {display:flex;align-items:center;justify-content:space-between;gap:3px;flex:1;min-width:66px;text-align:left;border:1px solid #435065;border-radius:3px;padding:9px 8px;color:var(--rr-calendar-ink);font:700 11px/1.2 Inter,sans-serif;text-decoration:none;white-space:nowrap;}
+#race-hub .rr-event-link span {color:var(--rr-event-accent);font-size:11px;}
+#race-hub .rr-event-link:hover {border-color:var(--rr-event-accent);color:var(--rr-event-accent);}
+#race-hub .rr-tulsa-card {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:28px;margin-top:23px;padding:26px 30px;background:linear-gradient(110deg,#251a2a,#192231 65%);border:1px solid #4d4558;border-top:3px solid var(--rr-calendar-pink);border-radius:4px;}
+#race-hub .rr-tulsa-date {border-right:1px solid #54495b;padding-right:28px;color:var(--rr-calendar-pink);display:flex;flex-direction:column;align-items:flex-start;}
+#race-hub .rr-tulsa-date span {font:800 13px/1.3 Inter,sans-serif;letter-spacing:.08em;}
+#race-hub .rr-tulsa-date strong {font:900 48px/.95 'Barlow Condensed',Arial,sans-serif;}
+#race-hub .rr-tulsa-title p {font:800 10px/1.2 Inter,sans-serif;letter-spacing:.12em;color:var(--rr-calendar-pink);margin:0 0 6px;}
+#race-hub .rr-tulsa-title h3 {font:850 35px/1.0 'Barlow Condensed',Arial,sans-serif;letter-spacing:.02em;margin:0 0 7px;color:var(--rr-calendar-ink);}
+#race-hub .rr-tulsa-title>span {color:var(--rr-calendar-muted);font:500 13px/1.5 Inter,sans-serif;}
+#race-hub .rr-tulsa-link {display:inline-flex;align-items:center;justify-content:center;gap:16px;border:1px solid var(--rr-calendar-pink);border-radius:3px;color:var(--rr-calendar-ink);padding:13px 18px;font:750 12px/1.3 Inter,sans-serif;text-decoration:none;white-space:nowrap;}
+#race-hub .rr-tulsa-link:hover {color:#14101b;background:var(--rr-calendar-pink);}
+#race-hub .rr-schedule-footer {display:flex;justify-content:space-between;align-items:start;gap:18px;margin:26px 0 0;color:var(--rr-calendar-muted);font:500 12px/1.6 Inter,sans-serif;}
+#race-hub .rr-schedule-footer p {margin:0;max-width:720px;}
+#race-hub .rr-schedule-footer>a {flex:none;}
+#race-hub a:focus-visible {outline:3px solid var(--rr-calendar-lime);outline-offset:3px;}
+/* 20 cards form 5 complete rows on desktop, 10 on tablet, 20 on mobile. */
+@media(max-width:1279px) {
+  #race-hub .rr-event-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+  #race-hub .rr-event-card {min-height:235px;}
+  #race-hub .rr-event-date strong {font-size:48px;}
+}
+@media(max-width:650px) {
+  #race-hub {padding-inline:16px;padding-block:50px;}
+  #race-hub .rr-schedule-heading {margin-bottom:28px;}
+  #race-hub .rr-schedule-intro {font-size:14px;}
+  #race-hub .rr-season-summary>span {flex-direction:column;gap:7px;text-align:center;font-size:10px;padding:13px 5px;}
+  #race-hub .rr-season-summary strong {font-size:28px;}
+  #race-hub .rr-event-grid {grid-template-columns:1fr;grid-auto-rows:auto;gap:12px;}
+  #race-hub .rr-event-card {min-height:0;padding:17px;}
+  #race-hub .rr-event-copy {margin:13px 0 14px;}
+  #race-hub .rr-event-copy h3 {font-size:26px;}
+  #race-hub .rr-tulsa-card {grid-template-columns:1fr;gap:16px;padding:21px;}
+  #race-hub .rr-tulsa-date {border-right:0;padding-right:0;}
+  #race-hub .rr-tulsa-link {width:100%;}
+  #race-hub .rr-schedule-footer {flex-direction:column;gap:12px;}
+}
+@media(prefers-reduced-motion:reduce){#race-hub .rr-event-card{transition:none;}}
